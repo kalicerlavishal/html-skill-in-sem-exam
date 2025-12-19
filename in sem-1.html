@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Travel Blog Preview Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #f3f4f6;
+      color: #111827;
+      line-height: 1.5;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Page wrapper */
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header + nav (Flexbox) */
+    header {
+      background: #111827;
+      color: #f9fafb;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    nav a:hover {
+      background: #1f2937;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1f2937, #111827);
+      color: #f9fafb;
+      text-align: center;
+      padding: 2.1rem 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: 1.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      font-size: 0.95rem;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Main content */
+    main {
+      flex: 1;
+      padding: 1.8rem 1.5rem 3rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #4b5563;
+      margin: 0 0 1rem;
+      border-left: 4px solid #2563eb;
+      padding-left: 0.5rem;
+    }
+
+    /* Grid of places */
+    .places-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    article.place {
+      background: #ffffff;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+      display: flex;
+      flex-direction: column;
+      font-size: 0.9rem;
+    }
+
+    .place img {
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .place-body {
+      padding: 0.95rem 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .place-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #2563eb;
+      font-weight: 600;
+    }
+
+    .place-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .place-meta {
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+
+    .place-desc {
+      font-size: 0.86rem;
+      color: #374151;
+    }
+
+    /* Bottom layout – Flexbox */
+    .layout {
+      margin-top: 2rem;
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      font-size: 0.9rem;
+    }
+
+    .about {
+      flex: 2;
+      background: #ffffff;
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .notes {
+      flex: 1.2;
+      background: #111827;
+      color: #e5e7eb;
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+    }
+
+    .notes h3 {
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .notes p {
+      font-size: 0.85rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #0b1120;
+      color: #9ca3af;
+      text-align: center;
+      font-size: 0.8rem;
+      padding: 0.8rem;
+    }
+
+    /* Media queries for basic responsiveness */
+    @media (max-width: 900px) {
+      .places-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.4rem;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+      }
+
+      .places-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .layout {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Header and navigation (Flexbox) -->
+    <header>
+      <div class="brand">Travel Blog Preview</div>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Places</a></li>
+          <li><a href="#">Tips</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Intro text for scenario -->
+    <section class="hero">
+      <h1>Travel Blog – Preview Page</h1>
+      <p>
+        This page lists a few places visited, shows an image for each place,
+        and includes short descriptions using clean layout and basic
+        responsiveness.
+      </p>
+    </section>
+
+    <!-- Main preview content -->
+    <main>
+      <h2 class="section-title">Places Visited</h2>
+
+      <!-- Places arranged using CSS Grid -->
+      <section class="places-grid">
+        <article class="place">
+          <img
+            src="https://images.pexels.com/photos/356830/pexels-photo-356830.jpeg"
+            alt="Snow covered mountains near Manali"
+          />
+          <div class="place-body">
+            <span class="place-tag">India · Manali</span>
+            <h3 class="place-title">Morning Mist in the Hills</h3>
+            <p class="place-meta">3 days · Solo · Budget trip</p>
+            <p class="place-desc">
+              Pine forests, small rivers, and a sunrise that turned the whole
+              valley orange made this hill station unforgettable.
+            </p>
+          </div>
+        </article>
+
+        <article class="place">
+          <img
+            src="https://images.pexels.com/photos/753626/pexels-photo-753626.jpeg"
+            alt="Beach huts and sunset in Goa"
+          />
+          <div class="place-body">
+            <span class="place-tag">India · Goa</span>
+            <h3 class="place-title">Sunset by the Sea</h3>
+            <p class="place-meta">4 days · Friends · Beach</p>
+            <p class="place-desc">
+              Soft music from beach shacks, fresh sea food, and long walks on
+              the sand while the sky changed colours.
+            </p>
+          </div>
+        </article>
+
+        <article class="place">
+          <img
+            src="https://images.pexels.com/photos/460672/pexels-photo-460672.jpeg"
+            alt="Old European town with cafés"
+          />
+          <div class="place-body">
+            <span class="place-tag">Europe · Old Town</span>
+            <h3 class="place-title">Streets of Stone</h3>
+            <p class="place-meta">2 days · City walk · Photography</p>
+            <p class="place-desc">
+              Narrow stone lanes, tiny cafés, and warm evening lights created
+              the perfect backdrop for city photography.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Extra explanation section arranged with Flexbox -->
+      <section class="layout">
+        <article class="about">
+          <h2 class="section-title">How the Layout Is Organized</h2>
+          <p>
+            The navigation bar at the top uses <strong>Flexbox</strong> to
+            place the blog title on the left and the menu on the right. The
+            three places are shown in a <strong>CSS Grid</strong>, so they
+            appear in neat columns on larger screens.
+          </p>
+        </article>
+
+        <aside class="notes">
+          <h3>Responsive Design</h3>
+          <p>
+            A <strong>media query</strong> changes the number of columns as the
+            screen width gets smaller. On mobile screens the cards stack in a
+            single column, and the bottom section also stacks vertically to
+            stay easy to read.
+          </p>
+        </aside>
+      </section>
+    </main>
+
+    <footer>
+      © 2025 Travel Blog Preview · Practical Example
+    </footer>
+  </div>
+</body>
+</html>
